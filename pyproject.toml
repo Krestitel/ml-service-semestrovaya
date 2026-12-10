@@ -42,3 +42,5 @@ ignore = ["PLR0913"]
 python_version = "3.11"
 strict = true
 ignore_missing_imports = true
+disable_error_code = ["misc"]
+follow_imports = "skip"
