@@ -17,10 +17,9 @@
                     <tbody>
                         {% for item in history %}
                         <tr>
-                            <td>{{ item.date }}</td>
-                            <td>{{ item.area }}</td>
-                            <td>{{ item.rooms }}</td>
-                            <td>{{ item.price }}</td>
+                            <td>{{ item.created_at }}</td>
+                            <td>{{ item.input_data }}</td>
+                            <td>{{ item.prediction }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
