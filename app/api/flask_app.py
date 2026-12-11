@@ -5,6 +5,7 @@ from typing import Any
 import requests
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.domain.models import Prediction, User
@@ -14,6 +15,9 @@ load_dotenv()
 
 app = Flask(__name__, template_folder="../templates", static_folder="../static")
 app.secret_key = os.getenv("SECRET_KEY", "default_secret_key")
+
+csrf = CSRFProtect()
+csrf.init_app(app)
 
 ML_API_URL = os.getenv("ML_API_URL", "http://127.0.0.1:8000")
 
